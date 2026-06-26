@@ -1,0 +1,221 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Hurricane&display=swap');
+
+:root {
+  --highlight: #ff0000;
+  --bg-color: #f7f7f7;
+  --text-color: #101010;
+  --card-bg: #eeeeee;
+  --card-border: rgba(0, 0, 0, 0.08);
+  --icon-bg: #101010;
+  --icon-color: #f7f7f7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #101010;
+    --text-color: #f7f7f7;
+    --card-bg: #151515;
+    --card-border: rgba(255, 255, 255, 0.18);
+    --icon-bg: #f7f7f7;
+    --icon-color: #101010;
+    --highlight: #ff0000;
+  }
+}
+
+/* Fallback class for manual class-based override (e.g. class="dark") */
+html.dark {
+  --bg-color: #101010;
+  --text-color: #f7f7f7;
+  --card-bg: #151515;
+  --card-border: rgba(255, 255, 255, 0.18);
+  --icon-bg: #f7f7f7;
+  --icon-color: #101010;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Ensure headings and texts follow the theme variables */
+h1, h2, h3, p, ul, li, nav a {
+  color: var(--text-color);
+}
+
+/* Project card theme variables */
+.project-card {
+  background-color: var(--card-bg) !important;
+  border-color: var(--card-border) !important;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.project-card a {
+  color: var(--text-color) !important;
+}
+
+.project-card p {
+  color: var(--text-color) !important;
+}
+
+/* Social link icons */
+.social-icon {
+  background-color: var(--icon-bg) !important;
+  color: var(--icon-color) !important;
+}
+
+/* Smooth transition for the color highlight and dark/light modes */
+.duration-300 {
+  transition-duration: 300ms;
+}
+
+.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Base custom highlight text styling */
+.text-highlight {
+  color: var(--highlight);
+}
+
+/* Ensure smooth styling on hover */
+a, button {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Hero Section Layout from Intro prompt */
+.hero-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .hero-section {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+/* Greeting styling */
+#hi-highlight {
+  color: var(--highlight);
+  cursor: pointer;
+  transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-block;
+  outline: none;
+}
+
+/* Profile Picture styling */
+.profile-pic {
+  border-radius: 9999px;
+  object-fit: cover;
+  aspect-ratio: 1 / 1;
+  max-height: 20rem;
+  transition: transform 0.3s ease;
+}
+
+.profile-pic:hover {
+  transform: scale(1.03);
+}
+
+/* ==========================================================================
+   Loading Intro Screen & Cursive Fonts (Matching Previous Project)
+   ========================================================================== */
+
+#intro-screen {
+  position: fixed;
+  inset: 0;
+  background: black;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 1s ease-out;
+}
+
+.intro-content {
+  text-align: center;
+}
+
+.huenova-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 4rem;
+  font-weight: 200;
+  color: #ffffff;
+  letter-spacing: 0.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.2rem;
+  margin-bottom: 2rem;
+}
+
+.letter {
+  opacity: 0;
+  display: inline-block;
+  transform: translateY(20px);
+  filter: blur(10px);
+  animation: revealLetter 0.8s forwards;
+}
+
+@keyframes revealLetter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.loader-bar {
+  width: 250px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.05);
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.loader-bar::after {
+  content: '';
+  position: absolute;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, white, transparent);
+  animation: loading 2.5s ease-in-out infinite;
+}
+
+@keyframes loading {
+  to { left: 100%; }
+}
+
+.fade-out {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.script-font {
+  font-family: 'Hurricane', cursive;
+  font-size: 3.5rem !important;
+  background: linear-gradient(135deg, #3fb950 0%, #2ea043 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 2px;
+}
