@@ -1,36 +1,34 @@
 /* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Hurricane&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital,wght@0,400;1,400&family=Hurricane&display=swap');
 
 :root {
-  --highlight: #ff0000;
-  --bg-color: #f7f7f7;
-  --text-color: #101010;
-  --card-bg: #eeeeee;
-  --card-border: rgba(0, 0, 0, 0.08);
-  --icon-bg: #101010;
-  --icon-color: #f7f7f7;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg-color: #101010;
-    --text-color: #f7f7f7;
-    --card-bg: #151515;
-    --card-border: rgba(255, 255, 255, 0.18);
-    --icon-bg: #f7f7f7;
-    --icon-color: #101010;
-    --highlight: #ff0000;
-  }
+  --highlight: #ff5722; /* Vibrant orange accent */
+  --bg-color: #ffffff; /* Pure white background */
+  --text-color: #000000; /* Pure black text */
+  --card-bg: #f8f8f8; /* Soft light grey card background */
+  --card-border: rgba(0, 0, 0, 0.06);
+  --icon-bg: #000000;
+  --icon-color: #ffffff;
+  
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+  --font-sans: 'Inter', sans-serif;
 }
 
 /* Fallback class for manual class-based override (e.g. class="dark") */
 html.dark {
-  --bg-color: #101010;
-  --text-color: #f7f7f7;
-  --card-bg: #151515;
-  --card-border: rgba(255, 255, 255, 0.18);
-  --icon-bg: #f7f7f7;
-  --icon-color: #101010;
+  --bg-color: #000000; /* Pure black background */
+  --text-color: #ffffff; /* Pure white text */
+  --card-bg: #0a0a0a; /* Deep dark card background */
+  --card-border: rgba(255, 255, 255, 0.08);
+  --icon-bg: #ffffff;
+  --icon-color: #000000;
+}
+
+html {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  height: 100%;
 }
 
 * {
@@ -40,15 +38,16 @@ html.dark {
 body {
   background-color: var(--bg-color);
   color: var(--text-color);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   overflow-x: hidden;
   margin: 0;
   padding: 0;
   transition: background-color 0.3s ease, color 0.3s ease;
+  height: 100%;
 }
 
 /* Ensure headings and texts follow the theme variables */
-h1, h2, h3, p, ul, li, nav a {
+h1, h2, h3, h4, p, ul, li, nav a {
   color: var(--text-color);
 }
 
@@ -206,7 +205,7 @@ a, button {
   pointer-events: none;
 }
 
-.hidden {
+#app-content.hidden {
   display: none !important;
 }
 
@@ -219,3 +218,269 @@ a, button {
   -webkit-text-fill-color: transparent;
   letter-spacing: 2px;
 }
+
+/* ==========================================================================
+   Slide Section & Dot Navigation Styles
+   ========================================================================== */
+
+.slide-section {
+  scroll-snap-align: start;
+  min-height: 100vh;
+  padding-top: 6rem;
+  padding-bottom: 4rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Override display for grid slides like Hero */
+.slide-section.grid-layout {
+  display: grid;
+}
+
+/* Dot Navigation Sidebar */
+.dot-navigation {
+  position: fixed;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.dot-nav-item {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background-color: var(--text-color);
+  opacity: 0.3;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.dot-nav-item:hover {
+  opacity: 0.7;
+  transform: scale(1.2);
+}
+
+.dot-nav-item.active {
+  background-color: var(--highlight) !important;
+  opacity: 1;
+  transform: scale(1.4);
+}
+
+/* Tooltip on Hover for Dots */
+.dot-nav-item {
+  position: relative;
+}
+
+.dot-nav-item::after {
+  content: attr(data-label);
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%) translateX(10px);
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.dot-nav-item:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+
+@media (max-width: 768px) {
+  .dot-navigation {
+    display: none; /* Hide dots on mobile devices to save screen space */
+  }
+  
+  .slide-section {
+    padding-top: 5rem;
+    padding-bottom: 3rem;
+  }
+}
+
+/* ==========================================================================
+   Hybrid nskr.dev Style Additions
+   ========================================================================== */
+
+.slide-section {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Custom fonts */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* Monospace small text */
+.mono-sm {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Section Header overlay */
+.section-bleed {
+  position: absolute;
+  top: 1rem;
+  left: 2rem;
+  font-size: 7.5rem;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  font-family: var(--font-sans);
+  letter-spacing: -0.04em;
+  width: 100%;
+}
+
+.section-bleed.is-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--card-border);
+  opacity: 0.75;
+}
+
+.section-bleed.is-solid {
+  color: var(--card-border);
+  opacity: 0.35;
+}
+
+/* Section Header standard label */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  z-index: 10;
+  position: relative;
+}
+
+.section-num {
+  color: var(--highlight);
+  font-weight: 600;
+}
+
+.section-bar {
+  width: 1.8rem;
+  height: 1px;
+  background-color: var(--card-border);
+}
+
+.section-name {
+  opacity: 0.85;
+}
+
+/* Timelines styling */
+.exp-timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.exp-timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.45rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 1px;
+  background-image: linear-gradient(to bottom, var(--card-border) 60%, transparent 40%);
+  background-size: 1px 10px;
+}
+
+.exp-timeline-item {
+  position: relative;
+  margin-bottom: 2.2rem;
+}
+
+.exp-timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.exp-timeline-dot {
+  position: absolute;
+  left: -1.825rem;
+  top: 0.45rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background-color: var(--highlight);
+  border: 1px solid var(--bg-color);
+  box-shadow: 0 0 0 2px rgba(255, 87, 34, 0.15);
+  z-index: 10;
+  transition: all 0.2s ease;
+}
+
+.exp-timeline-item:hover .exp-timeline-dot {
+  transform: scale(1.35);
+  box-shadow: 0 0 0 4px rgba(255, 87, 34, 0.25);
+}
+
+/* Chips/Pills */
+.chip {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  border-radius: 2px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  opacity: 0.85;
+  transition: all 0.2s ease;
+}
+
+.chip:hover {
+  border-color: var(--highlight);
+  opacity: 1;
+  color: var(--highlight);
+}
+
+/* HUD elements */
+.hud-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  opacity: 0.5;
+  letter-spacing: 0.05em;
+}
+
+.hud-meta-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: #2ea043;
+  margin-right: 0.25rem;
+  box-shadow: 0 0 6px #2ea043;
+}
+
+
